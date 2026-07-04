@@ -54,6 +54,18 @@ cp claude-10x-workflow/plugins/10x/commands/*.md ~/.claude/commands/
 
 内置工作纪律：不做任务之外的重构/抽象；进度声明必须对照本 session 的 tool result；偏离计划走保守方案并记入 `implementation-notes.md` 的 Deviations，不中断；收尾跑通仓库既有验证手段。完成后**强制 quiz**：生成 HTML 理解测验，你满分之前不进 commit 流程，永不自行提交。
 
+## Codex CLI
+
+同一套工作流也能在 OpenAI Codex 里以 custom prompts 运行——适配版在 `codex/` 目录（Codex 没有 subagent 机制，盘点改为按目录串行通读、对抗校验改为逐 persona 切换视角；竞品扫描用 Codex 的联网搜索）：
+
+```bash
+git clone https://github.com/fivesmallq/claude-10x-workflow
+mkdir -p ~/.codex/prompts
+cp claude-10x-workflow/codex/zh/*.md ~/.codex/prompts/    # 或 codex/en
+```
+
+之后在 Codex 里敲 `/10x-plan` 即可。若你的 Codex 用了自定义 `CODEX_HOME`（如多配置并存），拷到对应的 `$CODEX_HOME/prompts/` 下。规划阶段建议把 reasoning effort 调高。
+
 ## 模型
 
 为 Claude Fable 5 调校（建议规划用 `xhigh` effort、执行用 `high`），在 Opus 4.7+/Sonnet 5 上同样可用——命令里的英文纪律片段来自官方跨模型指南，行为约束对旧模型只会更必要。

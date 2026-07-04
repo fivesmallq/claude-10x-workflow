@@ -54,6 +54,18 @@ Then execute milestone by milestone:
 
 Built-in discipline: no refactoring beyond the task; progress claims audited against tool results from the session; off-plan edge cases logged to `implementation-notes.md` under "Deviations" without stopping; the repo's own verification (build/lint/tests) runs before wrap-up. Ends with a **mandatory quiz** — a self-contained HTML comprehension test you must ace before the commit flow begins. It never commits on its own.
 
+## Codex CLI
+
+The same workflow runs in OpenAI Codex as [custom prompts](https://github.com/openai/codex) — adapted copies live in `codex/` (Codex has no subagent dispatch, so the audit reads inline and the adversarial review becomes sequential persona passes; competitor scans use Codex's web search):
+
+```bash
+git clone https://github.com/fivesmallq/claude-10x-workflow
+mkdir -p ~/.codex/prompts
+cp claude-10x-workflow/codex/en/*.md ~/.codex/prompts/    # or codex/zh
+```
+
+Then `/10x-plan` inside Codex. If you run Codex with a custom `CODEX_HOME`, copy into `$CODEX_HOME/prompts/` instead. Use a high reasoning-effort model setting for the planning phase.
+
 ## Models
 
 Tuned for Claude Fable 5 (suggested: `xhigh` effort for planning, `high` for execution); works on Opus 4.7+ / Sonnet 5 as well — the discipline snippets come from Anthropic's cross-model guidance.
