@@ -1,0 +1,8 @@
+{
+  "name": "10x-en",
+  "version": "0.1.0",
+  "description": "10x-value planning & execution workflow for Claude Code (English) — human gates only at interview, roadmap approval, and quiz.",
+  "author": {
+    "name": "fivesmallq"
+  }
+}
