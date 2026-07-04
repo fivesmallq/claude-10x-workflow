@@ -1,0 +1,13 @@
+{
+  "name": "claude-10x-workflow",
+  "owner": {
+    "name": "fivesmallq"
+  },
+  "plugins": [
+    {
+      "name": "10x",
+      "source": "./plugins/10x",
+      "description": "十倍价值规划与执行工作流：/10x-plan（访谈→盘点→规划→对抗校验→路线图）+ /10x-run（里程碑执行 + quiz 验收）"
+    }
+  ]
+}
